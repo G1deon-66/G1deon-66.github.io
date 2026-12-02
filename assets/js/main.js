@@ -7,8 +7,9 @@ function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const darkThemeIsActive = theme === "dark";
   themeToggle.setAttribute("aria-pressed", String(darkThemeIsActive));
-  themeToggle.setAttribute("aria-label", `Switch to ${darkThemeIsActive ? "light" : "dark"} theme`);
-  themeLabel.textContent = darkThemeIsActive ? "Light theme" : "Dark theme";
+  const label = darkThemeIsActive ? "Light theme" : "Dark theme";
+  themeToggle.setAttribute("aria-label", label);
+  themeLabel.textContent = label;
   themeIcon.textContent = darkThemeIsActive ? "☼" : "◐";
 }
 
